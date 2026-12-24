@@ -99,12 +99,22 @@ class Handler(SimpleHTTPRequestHandler):
         if path == '/api/operators':
             name, uid, panel, station = (first(form, k) for k in ('opname', 'opid', 'oppanel', 'opstation'))
             if name and uid and panel and station:
-                data['operators'].append({'name': name, 'userid': uid, 'panel': panel, 'station': station})
+                item = {'name': name, 'userid': uid, 'panel': panel, 'station': station}
+                idx = first(form, 'index')
+                if idx.isdigit() and int(idx) < len(data['operators']):
+                    data['operators'][int(idx)] = item
+                else:
+                    data['operators'].append(item)
                 save(data)
         elif path == '/api/feeders':
             name, station, panel, state = (first(form, k) for k in ('fdname', 'fdstation', 'fdpanel', 'fdstate'))
             if name and station and panel and state:
-                data['feeders'].append({'name': name, 'station': station, 'panel': panel, 'state': state})
+                item = {'name': name, 'station': station, 'panel': panel, 'state': state}
+                idx = first(form, 'index')
+                if idx.isdigit() and int(idx) < len(data['feeders']):
+                    data['feeders'][int(idx)] = item
+                else:
+                    data['feeders'].append(item)
                 save(data)
         elif path == '/api/requests':
             req_type, feeder, operator, station, reqdate, reason = (

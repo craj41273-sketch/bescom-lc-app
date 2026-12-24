@@ -12,6 +12,8 @@
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
     arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
   };
   const badge = (kind, label, ico) =>
     `<span class="badge badge--${kind}">${svg(I[ico])} ${esc(label)}</span>`;
@@ -20,22 +22,44 @@
   const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
-  const opCard = o =>
+  const editBtn = (href, label) =>
+    `<div class="lc-card__foot"><a class="btn btn--secondary" href="${href}">${svg(I.edit)} Edit ${label}</a></div>`;
+
+  const editText = (label, name, val) =>
+    `<label class="field"><span class="field__label">${label}</span>` +
+    `<input class="input" name="${name}" value="${esc(val)}" required></label>`;
+  const editSelect = (label, name, opts, val) =>
+    `<label class="field"><span class="field__label">${label}</span><div class="select-wrap">` +
+    `<select class="input" name="${name}" required>` +
+    opts.map(v => `<option value="${esc(v)}"${v === val ? ' selected' : ''}>${esc(v)}</option>`).join('') +
+    `</select>${svg(I.chevron)}</div></label>`;
+  const editModal = (id, title, ico, action, idx, fields) =>
+    `<div class="modal" id="${id}" role="dialog" aria-modal="true" aria-labelledby="t-${id}">` +
+    `<div class="modal__dialog"><div class="modal__icon">${svg(I[ico])}</div>` +
+    `<h2 class="modal__title" id="t-${id}">${title}</h2>` +
+    `<form class="form-stack" action="${action}" method="post"><input type="hidden" name="index" value="${idx}">` +
+    fields.join('') +
+    `<div class="form-actions"><a class="btn btn--secondary" href="#">Cancel</a>` +
+    `<button class="btn btn--primary" type="submit">Save changes</button></div></form></div></div>`;
+
+  const opCard = (o, i) =>
     `<article class="lc-card"><div class="lc-card__head"><div><div class="lc-card__id">${esc(o.name)}</div>` +
     `<div class="lc-card__req">User ID: ${esc(o.userid)}</div></div>` +
     `${badge(o.panel === 'BESCOM' ? 'active' : 'lc-pending', o.panel, o.panel === 'BESCOM' ? 'shield' : 'clock')}</div>` +
     `<div class="detail-grid"><div class="detail detail--full"><div class="detail__label">Station code</div>` +
-    `<div class="detail__value">${esc(o.station)}</div></div></div></article>`;
+    `<div class="detail__value">${esc(o.station)}</div></div></div>` +
+    `${editBtn(`#edit-op-${i}`, 'operator')}</article>`;
 
   const fdKind = s => ({'Charged': ['charged', 'Charged', 'bolt'],
                         'To be charged': ['to-charge', 'To be charged', 'alert'],
                         'LC pending': ['lc-pending', 'LC pending', 'clock']}[s] || ['neutral', s, 'bolt']);
-  const fdCard = f => {
-    const [k, l, i] = fdKind(f.state);
+  const fdCard = (f, i) => {
+    const [k, l, iko] = fdKind(f.state);
     return `<article class="lc-card"><div class="lc-card__head"><div><div class="lc-card__id">${esc(f.name)}</div>` +
-      `<div class="lc-card__req">${esc(f.panel)}</div></div>${badge(k, l, i)}</div>` +
+      `<div class="lc-card__req">${esc(f.panel)}</div></div>${badge(k, l, iko)}</div>` +
       `<div class="detail-grid"><div class="detail detail--full"><div class="detail__label">Station code</div>` +
-      `<div class="detail__value">${esc(f.station)}</div></div></div></article>`;
+      `<div class="detail__value">${esc(f.station)}</div></div></div>` +
+      `${editBtn(`#edit-fd-${i}`, 'feeder')}</article>`;
   };
 
   const reqCard = (r, footer = '') =>
@@ -74,6 +98,19 @@
         : stateCard('No operators added yet', 'Add shift operator names using the form above.', 'user'));
       put('admin-fd-list', s.feeders.length ? s.feeders.map(fdCard).join('')
         : stateCard('No feeders added yet', 'Add feeders using the form above.', 'bolt'));
+      put('admin-modals',
+        s.operators.map((o, i) => editModal(`edit-op-${i}`, 'Edit Shift Operator', 'user', '/api/operators', i, [
+          editText('Full name', 'opname', o.name),
+          editText('User ID', 'opid', o.userid),
+          editSelect('Panel', 'oppanel', ['BESCOM', 'KPTCL'], o.panel),
+          editText('Station code', 'opstation', o.station),
+        ])).join('') +
+        s.feeders.map((f, i) => editModal(`edit-fd-${i}`, 'Edit Feeder', 'bolt', '/api/feeders', i, [
+          editText('Feeder name', 'fdname', f.name),
+          editText('Station code', 'fdstation', f.station),
+          editSelect('Panel', 'fdpanel', ['BESCOM', 'KPTCL'], f.panel),
+          editSelect('Feeder state', 'fdstate', ['Charged', 'To be charged', 'LC pending'], f.state),
+        ])).join(''));
     }
 
     if (page === 'bescom-request') {
