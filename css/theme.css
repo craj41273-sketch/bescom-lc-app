@@ -7,6 +7,7 @@
   --surface-alt: #F4F7FB;
   --text: #0F172A;
   --muted: #64748B;
+  --muted-text: #475569;
   --border: #CBD5E1;
   --border-soft: #E2E8F0;
   --primary: #38BDF8;
@@ -123,7 +124,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .page-subtitle {
   margin-top: var(--s1);
-  color: var(--muted);
+  color: var(--muted-text);
   font-size: var(--fs-sm);
 }
 
@@ -146,7 +147,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .section-note {
   font-size: var(--fs-xs);
-  color: var(--muted);
+  color: var(--muted-text);
 }
 .section-link {
   font-size: var(--fs-sm);
@@ -167,7 +168,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* Text helpers */
-.muted { color: var(--muted); }
+.muted { color: var(--muted-text); }
 .small { font-size: var(--fs-xs); }
 .strong { font-weight: 700; }
 .nowrap { white-space: nowrap; }

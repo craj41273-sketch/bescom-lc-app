@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Change MPIN · Line Clear · BESCOM</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="brand" href="index.html">
+          <img class="brand__logo" src="assets/logo.png" alt="Line Clear logo">
+          <span class="brand__text">
+            <span class="brand__title">Ravi Kumar</span>
+            <span class="brand__subtitle">Shift Operator (1310E0574 — MELUR_66)</span>
+          </span>
+        </a>
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications, 3 unread"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="icon-btn__badge" aria-hidden="true">3</span></a>
+      </div>
+    </header>
+    <main class="main">
+<div class="page-head"><h1 class="page-title">Change MPIN</h1><p class="page-subtitle">Enter your current 6-digit MPIN, then choose a new one.</p></div><form action="#mpin-demo" method="get"><div class="card form-stack"><label class="field"><span class="field__label">Current MPIN</span><input class="input" type="password" name="curmpin" placeholder="Enter current MPIN" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></label><label class="field"><span class="field__label">New MPIN</span><input class="input" type="password" name="newmpin" placeholder="Enter new MPIN" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></label><label class="field"><span class="field__label">Confirm New MPIN</span><input class="input" type="password" name="confmpin" placeholder="Re-enter new MPIN" required inputmode="numeric" maxlength="6" pattern="[0-9]{6}"></label><p class="field__hint">6 digits only. Avoid sequential (123456), repeated (111111), or common patterns. Your new MPIN cannot match your current MPIN or any of your last 3 MPINs.</p><div class="form-actions"><a class="btn btn--secondary" href="#">Reset</a><a class="btn btn--primary" href="#mpin-demo">Change MPIN</a></div><p class="demo-note">Demo only, no action taken.</p></div></form>
+    </main>
+    <nav class="bottom-bar" aria-label="Primary">
+      <a class="bottom-bar__link is-active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a class="bottom-bar__link" href="profile.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+      <a class="bottom-bar__link" href="#logout-confirm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Logout</span></a>
+    </nav>
+  </div>
+<div class="modal" id="logout-confirm" role="dialog" aria-modal="true" aria-labelledby="t-logout-confirm"><div class="modal__dialog"><div class="modal__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h2 class="modal__title" id="t-logout-confirm">Confirm logout</h2><p class="modal__text">End your Shift Operator session on this device?</p><p class="demo-note">Demo only, no action taken.</p><div class="modal__actions"><a class="btn btn--secondary" href="#">Cancel</a><a class="btn btn--primary" href="login.html">Switch panel</a></div></div></div>
+<div class="modal" id="mpin-demo" role="dialog" aria-modal="true" aria-labelledby="t-mpin-demo"><div class="modal__dialog"><div class="modal__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h2 class="modal__title" id="t-mpin-demo">MPIN not changed</h2><p class="modal__text">Demo only, no action taken. No MPIN was saved.</p><p class="demo-note">Demo only, no action taken.</p><div class="modal__actions"><a class="btn btn--secondary" href="#">Close</a></div></div></div>
+</body>
+</html>
