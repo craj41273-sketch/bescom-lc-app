@@ -491,6 +491,12 @@
   gap: var(--s2);
   flex-wrap: wrap;
 }
+.provided-only { display: none; }
+.provide-target:target ~ .lc-card__head .badge--to-charge,
+.provide-target:target ~ .lc-card__foot .provide-only { display: none; }
+.provide-target:target ~ .lc-card__head .provided-only,
+.provide-target:target ~ .lc-card__foot .provided-only { display: inline-flex; }
+.provided-note { font-size: var(--fs-sm); color: #065F46; font-weight: 700; }
 
 /* ---------- FeederCard ---------- */
 .feeder-list { display: flex; flex-direction: column; gap: var(--s3); }
