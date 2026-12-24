@@ -22,6 +22,19 @@
   const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
 
+  // Submit via fetch + replace so reload/back never triggers "Confirm Form Resubmission".
+  document.addEventListener('submit', async e => {
+    const form = e.target;
+    if (!form.action.startsWith(location.origin + '/api/')) return;
+    e.preventDefault();
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(form)),
+      cache: 'no-store',
+    });
+    if (res.ok) location.replace(location.pathname);
+  });
+
   const editBtn = (href, label) =>
     `<div class="lc-card__foot"><a class="btn btn--secondary" href="${href}">${svg(I.edit)} Edit ${label}</a></div>`;
 

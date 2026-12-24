@@ -142,6 +142,7 @@ class Handler(SimpleHTTPRequestHandler):
 
         self.send_response(303)
         self.send_header('Location', redirect)
+        self.send_header('Content-Length', '0')
         self.send_header('Cache-Control', 'no-store')
         self.end_headers()
 
